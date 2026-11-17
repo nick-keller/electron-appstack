@@ -14,7 +14,16 @@ type ImgProps = {
   left?: boolean
 }
 
-export function Img({ src, alt = '', retina = false, center = false, top, right, bottom, left }: ImgProps) {
+export function Img({
+  src,
+  alt = '',
+  retina = false,
+  center = false,
+  top,
+  right,
+  bottom,
+  left
+}: ImgProps) {
   const width = retina ? Math.round(src.width / 2) : src.width
   const height = retina ? Math.round(src.height / 2) : src.height
 
@@ -37,6 +46,7 @@ export function Img({ src, alt = '', retina = false, center = false, top, right,
 
   return (
     <div className={wrapper.filter(Boolean).join(' ')}>
+      {/* biome-ignore lint/performance/noImgElement: static export with unoptimized images, next/image adds nothing */}
       <img
         src={src.src}
         width={width}
