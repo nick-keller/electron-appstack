@@ -20,7 +20,7 @@ npm run dev
 - [tRPC](https://trpc.io/) over Electron IPC with [zod](https://zod.dev/) validation
 - [SQLite](https://github.com/WiseLibs/better-sqlite3) with [Drizzle ORM](https://orm.drizzle.team/), migrations applied on startup
 - App config with [electron-store](https://github.com/sindresorhus/electron-store), validated by zod
-- Light, dark and system themes, from the menu or the settings page
+- Light, dark and system themes, from the menu or the Settings window (⌘, / Ctrl+,)
 - Translations with [i18next](https://www.i18next.com/)
 - [Biome](https://biomejs.dev/) for linting and formatting
 - Unit tests with [Vitest](https://vitest.dev/), run in CI

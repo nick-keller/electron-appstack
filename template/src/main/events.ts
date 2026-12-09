@@ -4,8 +4,6 @@ import type { LicenseInfo } from '@shared/license'
 import type { UpdateStatus } from '@shared/updater'
 
 export type AppEvents = {
-  /** Asks the renderer to navigate to a route, e.g. from the native menu. */
-  navigate: [to: string]
   configChanged: [config: Config]
   updateStatus: [status: UpdateStatus]
   licenseChanged: [info: LicenseInfo]

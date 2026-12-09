@@ -341,7 +341,7 @@ export function StackLanding({ page }: { page: StackPage }) {
             <h2 id="start">Create your {page.name} Electron app</h2>
             <p className={styles.lead}>
               Copy the template, install, run. Hot reload starts with the example app: a todo list
-              stored in SQLite and a settings page with light and dark themes.
+              stored in SQLite and a Settings window with light and dark themes.
             </p>
             <Link href="/doc/getting-started" className={styles.link} data-accent="orange">
               Read the getting started guide <Icon name="arrow" size={18} />

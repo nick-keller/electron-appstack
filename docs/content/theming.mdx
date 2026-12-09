@@ -12,8 +12,8 @@ stylesheet, `src/renderer/src/styles.css`. Every shadcn/ui component reads them,
 so changing a variable restyles the whole app at once.
 
 The app supports three themes: **System** (follows the OS), **Light** and
-**Dark**. The user picks one in **View → Appearance** in the native menu, or on
-the settings page. The choice is saved in the [app config](/doc/config) and
+**Dark**. The user picks one in **View → Appearance** in the native menu, or in
+the Settings window. The choice is saved in the [app config](/doc/config) and
 applied to the whole app: the React UI, native menus, dialogs and the window
 frame.
 
@@ -252,7 +252,7 @@ config.onChange('theme', () => {
 })
 ```
 
-It does not matter where the change comes from (the menu, the settings page or
+It does not matter where the change comes from (the menu, the Settings window or
 your own code): everything goes through `config.set('theme', …)`, and this
 listener is the only place that talks to `nativeTheme`.
 
@@ -319,10 +319,11 @@ import img2 from './dark-mode-menu.png'
 
 <Img src={img2} retina bottom right center alt="Native macOS View menu with an Appearance submenu: System, Light and Dark" />
 
-### Settings page
+### Settings window
 
-The settings page (`src/renderer/src/routes/settings.tsx`) shows a select bound
-to the config, and calls the `config.setTheme` tRPC procedure:
+The Settings window (`src/renderer/src/routes/settings.tsx`, opened with ⌘, on
+macOS and Ctrl+, on Windows and Linux) shows a select bound to the config, and
+calls the `config.setTheme` tRPC procedure:
 
 ```tsx
 const { data: config } = useSuspenseQuery(trpc.config.get.queryOptions())
@@ -332,14 +333,14 @@ const setTheme = useMutation(trpc.config.setTheme.mutationOptions())
 ```
 
 The procedure validates the value with `themeSchema` and calls
-`config.set('theme', input)`. The page does not update its own cache: the main
+`config.set('theme', input)`. The window does not update its own cache: the main
 process emits every config change on the `config.onChange` subscription, so the
 select also updates when the theme is changed from the menu.
 
 ### Change or read the theme from code
 
 To change the theme from the main process, set the config key, never
-`nativeTheme` directly, so the menu, the settings page and the saved value stay
+`nativeTheme` directly, so the menu, the Settings window and the saved value stay
 in sync:
 
 ```ts

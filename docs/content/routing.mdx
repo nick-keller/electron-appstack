@@ -13,7 +13,7 @@ by [TanStack Router](https://tanstack.com/router), and their data is loaded with
 
 TanStack Router uses **file-based routing**: every file in
 `src/renderer/src/routes/` is a route, and its path on disk is its URL. The
-template ships with three routes:
+main routes of the template:
 
 <FileTree>
   <FileTree.Folder name="src/renderer/src" defaultOpen>
@@ -30,8 +30,11 @@ template ships with three routes:
 | File          | URL         | Role                                                  |
 | ------------- | ----------- | ----------------------------------------------------- |
 | `__root.tsx`  | (all)       | Layout of every page: navigation, update banner       |
-| `index.tsx`   | `/`         | Home page (the todo list)                             |
-| `settings.tsx`| `/settings` | Settings page                                         |
+| `index.tsx`   | `/`         | Home page (the todo list), in the main window         |
+| `settings.tsx`| `/settings` | Settings, in its own window                           |
+
+`about.tsx` and `activate.tsx` are opened in their own windows too, see
+[Routes in their own window](#routes-in-their-own-window).
 
 ## How it works
 
@@ -49,9 +52,9 @@ template ships with three routes:
 - `autoCodeSplitting` is on: each route component is loaded in its own chunk,
   with no extra code on your side.
 
-The router uses **hash history** (`index.html#/settings`): in production the page
+The router uses **hash history** (`index.html#/help`): in production the page
 is loaded from a `file://` URL, where path-based URLs do not work. You never
-write the `#` yourself: `<Link to="/settings">` produces the right URL.
+write the `#` yourself: `<Link to="/help">` produces the right URL.
 
 ## Create a page
 
@@ -94,12 +97,58 @@ To navigate from code, for example after a form is submitted:
 import { useNavigate } from '@tanstack/react-router'
 
 const navigate = useNavigate()
-navigate({ to: '/settings' })
+navigate({ to: '/help' })
 ```
 
-The main process can ask the renderer to navigate too, for example from the
-native menu: `appEvents.emit('navigate', '/settings')`. The root layout listens
-with a tRPC subscription.
+## Routes in their own window
+
+Every window loads the same renderer, at a different route: the main window
+loads `/`, the Settings window `/settings`. A route shown in its own window sets
+`staticData: { standalone: true }`, so the root layout renders it without the
+navigation and the banners of the main window:
+
+```tsx filename="src/renderer/src/routes/settings.tsx"
+export const Route = createFileRoute('/settings')({
+  staticData: { standalone: true },
+  component: Settings
+})
+```
+
+The main process opens it in `src/main/window.ts`. `createDialogWindow()`
+follows each platform's conventions for a secondary window such as Settings or
+About: a fixed size, no minimize or zoom button, and on Windows and Linux, a
+window owned by the main window, without a menu bar or taskbar button, like a
+native dialog. Keep one instance and focus it when it is opened again:
+
+```ts filename="src/main/window.ts"
+let settingsWindow: BrowserWindow | null = null
+
+export function showSettingsWindow(): void {
+  if (settingsWindow) {
+    focus(settingsWindow)
+    return
+  }
+  settingsWindow = createDialogWindow('/settings', { width: 480, height: 340, useContentSize: true })
+  settingsWindow.on('closed', () => {
+    settingsWindow = null
+  })
+}
+```
+
+Then open it from the native menu (`src/main/menu.ts`). The
+template opens Settings with **Settings…** in the app menu on macOS (⌘,), and in
+the File menu on Windows and Linux (Ctrl+,).
+
+Two hooks of `src/renderer/src/lib/window.ts` finish the job in the route:
+
+- `useWindowTitle(t('settings.title'))` – the page title replaces the
+  BrowserWindow `title`, so the route sets it, translated. It is shown in the
+  title bar and the Window menu, and read by screen readers.
+- `useDialogShortcuts()` – closes the window with Escape on Windows and Linux,
+  and Ctrl+W on Linux, like a native dialog. It uses
+  [TanStack Hotkeys](https://tanstack.com/hotkeys), and skips a key press that
+  a select or a menu already used to close itself. On macOS, ⌘W comes from
+  File → Close in the native menu, and Escape does not close a Settings window.
 
 ## File naming conventions
 

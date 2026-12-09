@@ -5,19 +5,13 @@ import { trpc } from '@renderer/lib/trpc'
 import { resolveLanguage } from '@shared/i18n'
 import type { QueryClient } from '@tanstack/react-query'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import {
-  createRootRouteWithContext,
-  Link,
-  Outlet,
-  useMatches,
-  useNavigate
-} from '@tanstack/react-router'
+import { createRootRouteWithContext, Link, Outlet, useMatches } from '@tanstack/react-router'
 import { useSubscription } from '@trpc/tanstack-react-query'
 import { useTranslation } from 'react-i18next'
 
 declare module '@tanstack/react-router' {
   interface StaticDataRouteOption {
-    /** Rendered without the navigation, in its own window (e.g. activation, About) */
+    /** Rendered without the navigation, in its own window (e.g. activation, Settings, About) */
     standalone?: boolean
   }
 }
@@ -48,12 +42,6 @@ function RootLayout() {
 
 function MainLayout() {
   const { t } = useTranslation()
-  const navigate = useNavigate()
-
-  // Navigation requested by the main process (e.g. "Settings…" in the native menu)
-  useSubscription(
-    trpc.app.onNavigate.subscriptionOptions(undefined, { onData: (to) => navigate({ to }) })
-  )
 
   return (
     <div className="flex h-screen flex-col">
@@ -63,12 +51,6 @@ function MainLayout() {
           className="text-muted-foreground [&.active]:font-medium [&.active]:text-foreground"
         >
           {t('nav.home')}
-        </Link>
-        <Link
-          to="/settings"
-          className="text-muted-foreground [&.active]:font-medium [&.active]:text-foreground"
-        >
-          {t('nav.settings')}
         </Link>
       </nav>
       <LicenseBanner />

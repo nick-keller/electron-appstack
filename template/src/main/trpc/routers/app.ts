@@ -1,5 +1,5 @@
 import { app } from 'electron'
-import { appEventSubscription, publicProcedure, router } from '../trpc'
+import { publicProcedure, router } from '../trpc'
 
 export const appRouter = router({
   info: publicProcedure.query(() => ({
@@ -12,7 +12,5 @@ export const appRouter = router({
       chrome: process.versions.chrome,
       node: process.versions.node
     }
-  })),
-
-  onNavigate: appEventSubscription('navigate')
+  }))
 })

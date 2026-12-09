@@ -35,6 +35,10 @@ description: Add a page (route) to the renderer with TanStack Router file-based 
 4. Link with `<Link to="/help">`, navigate with `useNavigate()`. The app uses hash history
    (URLs look like `index.html#/help`), required for `file://` in production.
 5. Add a link in the navigation in `routes/__root.tsx` and translations for the new strings.
-6. A route shown in its own window, without the navigation (like `activate.tsx` and `about.tsx`), sets
-   `staticData: { standalone: true }`; the main process opens it with `createWindow('/route', …)` in
-   `src/main/window.ts`.
+6. A route shown in its own window, without the navigation (like `settings.tsx`, `about.tsx` and
+   `activate.tsx`), sets `staticData: { standalone: true }`; the main process opens it in
+   `src/main/window.ts`, with `createDialogWindow('/route', …)` for a secondary window (Settings,
+   About: fixed size, owned by the main window on Windows and Linux) or `createWindow('/route', …)`.
+   Keep one instance and focus it when opened again (see `showSettingsWindow`). In the route, call
+   `useWindowTitle(t('…'))` (the page title replaces the BrowserWindow title) and, for a dialog,
+   `useDialogShortcuts()` (Escape closes it on Windows and Linux) from `@renderer/lib/window`.

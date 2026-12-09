@@ -35,7 +35,7 @@ description: Add a query, mutation or subscription that the renderer can call in
    const rename = useMutation(trpc.notes.rename.mutationOptions({
      onSuccess: () => queryClient.invalidateQueries({ queryKey: trpc.notes.byId.queryKey({ id }) })
    }))
-   useSubscription(trpc.app.onNavigate.subscriptionOptions(undefined, { onData: (to) => {} }))
+   useSubscription(trpc.config.onChange.subscriptionOptions(undefined, { onData: (config) => {} }))
    ```
 
 5. Run `npm run typecheck`: the renderer types come from `AppRouter`, no codegen needed.

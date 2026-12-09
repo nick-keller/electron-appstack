@@ -1,9 +1,8 @@
 import { resolveLanguage, resources } from '@shared/i18n'
 import { app, Menu, type MenuItemConstructorOptions, shell } from 'electron'
 import { config } from './config'
-import { appEvents } from './events'
 import { checkForUpdates } from './updater'
-import { showAboutWindow } from './window'
+import { showAboutWindow, showSettingsWindow } from './window'
 
 const isMac = process.platform === 'darwin'
 
@@ -16,7 +15,7 @@ export function updateMenu(): void {
   const openSettings: MenuItemConstructorOptions = {
     label: t.settings,
     accelerator: 'CmdOrCtrl+,',
-    click: () => appEvents.emit('navigate', '/settings')
+    click: () => showSettingsWindow()
   }
   // Replaces the native About panel, to show the license too
   const about: MenuItemConstructorOptions = {

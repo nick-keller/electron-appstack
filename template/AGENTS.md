@@ -33,7 +33,7 @@ Before finishing a task, run `npm run check:fix`, `npm run typecheck` and `npm t
 ```
 src/main/            Main process (Node.js)
   index.ts           App lifecycle
-  window.ts menu.ts  Windows (main, activation, About), native menu
+  window.ts menu.ts  Windows (main, activation, Settings, About), native menu
   updater.ts         Auto updater, gated by the license
   license/           License activation with licensemanager.dev (`config.ts` holds the product id)
   events.ts          Typed event bus, forwarded to the renderer by tRPC subscriptions

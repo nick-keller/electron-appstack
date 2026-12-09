@@ -8,7 +8,7 @@ A complete Electron + TypeScript starter (React, tRPC, SQLite, auto update, sign
 
 ## Screenshots
 
-The app you get after `npm run dev`: a todo list stored in SQLite and a settings page with light and dark themes. The license activation window appears once you turn licensing on.
+The app you get after `npm run dev`: a todo list stored in SQLite and a Settings window with light and dark themes. The license activation window appears once you turn licensing on.
 
 <p>
   <img src="docs/content/main-app.png" alt="Electron AppStack main window: todo list stored in a local SQLite database with Drizzle ORM" width="49%" />

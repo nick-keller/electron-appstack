@@ -3,6 +3,7 @@ import { Separator } from '@renderer/components/ui/separator'
 import { formatDuration, useLicense } from '@renderer/lib/license'
 import { publicUrl } from '@renderer/lib/public-url'
 import { trpc } from '@renderer/lib/trpc'
+import { useDialogShortcuts } from '@renderer/lib/window'
 import type { LicenseInfo } from '@shared/license'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
@@ -28,6 +29,7 @@ function About() {
   const { t } = useTranslation()
   const { data: info } = useSuspenseQuery(trpc.app.info.queryOptions())
   const license = useLicense()
+  useDialogShortcuts()
 
   return (
     <main className="flex min-h-screen flex-col gap-6 p-8">

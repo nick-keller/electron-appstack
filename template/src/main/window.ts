@@ -17,6 +17,7 @@ import { createContext } from './trpc/trpc'
 let mainWindow: BrowserWindow | null = null
 let activationWindow: BrowserWindow | null = null
 let aboutWindow: BrowserWindow | null = null
+let settingsWindow: BrowserWindow | null = null
 let ipcHandler: ReturnType<typeof createIPCHandler> | null = null
 
 export function getMainWindow(): BrowserWindow | null {
@@ -73,6 +74,29 @@ function createWindow(route: string, options: BrowserWindowConstructorOptions): 
     window.loadFile(join(__dirname, '../renderer/index.html'), { hash: route })
   }
 
+  return window
+}
+
+/**
+ * Creates a secondary window such as Settings or About, following each platform's conventions: a
+ * fixed size, without minimize or zoom buttons. On Windows and Linux it is owned by the main window,
+ * like a native dialog: it stays above it, has no taskbar button and no menu bar (Escape closes it,
+ * see `useDialogShortcuts`). On macOS it is an independent window, like the Settings window of a
+ * native app, and the app menu stays available.
+ */
+function createDialogWindow(
+  route: string,
+  options: BrowserWindowConstructorOptions
+): BrowserWindow {
+  const window = createWindow(route, {
+    resizable: false,
+    minimizable: false,
+    maximizable: false,
+    fullscreenable: false,
+    ...(process.platform === 'darwin' ? {} : { parent: mainWindow ?? undefined }),
+    ...options
+  })
+  if (process.platform !== 'darwin') window.removeMenu()
   return window
 }
 
@@ -150,16 +174,32 @@ export function showAboutWindow(): void {
     focus(aboutWindow)
     return
   }
-  aboutWindow = createWindow('/about', {
+  aboutWindow = createDialogWindow('/about', {
     width: 400,
     height: 620,
-    resizable: false,
-    minimizable: false,
-    maximizable: false,
-    fullscreenable: false,
     title: `About ${app.getName()}`
   })
   aboutWindow.on('closed', () => {
     aboutWindow = null
+  })
+}
+
+/**
+ * Shows the Settings window, opened from "Settings…" in the native menu (⌘, on macOS, Ctrl+, on
+ * Windows and Linux). Only one is open at a time: opening it again focuses it.
+ */
+export function showSettingsWindow(): void {
+  if (settingsWindow) {
+    focus(settingsWindow)
+    return
+  }
+  settingsWindow = createDialogWindow('/settings', {
+    width: 480,
+    height: 340,
+    // The size of the page, without the title bar
+    useContentSize: true
+  })
+  settingsWindow.on('closed', () => {
+    settingsWindow = null
   })
 }

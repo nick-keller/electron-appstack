@@ -36,6 +36,7 @@
     "@biomejs/biome": "^2.6.2",
     "@changesets/cli": "^3.0.3",
     "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-hotkeys": "^0.35.0",
     "@tanstack/react-query": "^5.104.5",
     "@tanstack/react-router": "^1.170.45",
     "@tanstack/router-plugin": "^1.168.47",

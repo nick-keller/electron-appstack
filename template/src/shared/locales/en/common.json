@@ -1,8 +1,7 @@
 {
   "appName": "Electron App",
   "nav": {
-    "home": "Home",
-    "settings": "Settings"
+    "home": "Home"
   },
   "home": {
     "title": "Todos",

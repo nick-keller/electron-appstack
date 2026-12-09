@@ -145,15 +145,15 @@ forwards an event to the renderer:
 
 ```ts filename="src/main/events.ts"
 export type AppEvents = {
-  navigate: [to: string]
   configChanged: [config: Config]
   updateStatus: [status: UpdateStatus]
+  licenseChanged: [info: LicenseInfo]
 }
 ```
 
-```ts filename="src/main/trpc/routers/app.ts"
-export const appRouter = router({
-  onNavigate: appEventSubscription('navigate')
+```ts filename="src/main/trpc/routers/config.ts"
+export const configRouter = router({
+  onChange: appEventSubscription('configChanged')
 })
 ```
 
@@ -161,11 +161,14 @@ export const appRouter = router({
 import { useSubscription } from '@trpc/tanstack-react-query'
 
 useSubscription(
-  trpc.app.onNavigate.subscriptionOptions(undefined, { onData: (to) => navigate({ to }) })
+  trpc.config.onChange.subscriptionOptions(undefined, {
+    onData: (config) => queryClient.setQueryData(trpc.config.get.queryKey(), config)
+  })
 )
 ```
 
-Emit from anywhere in the main process: `appEvents.emit('navigate', '/settings')`.
+Emit from anywhere in the main process: `appEvents.emit('configChanged', config.getAll())`.
+Every window that subscribes receives the event.
 
 <Callout type="warning">
   trpc-electron fails on native async generators with Node.js 24 and later
