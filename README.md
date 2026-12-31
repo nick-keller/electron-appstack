@@ -74,6 +74,8 @@ npm install
 npm run dev
 ```
 
+**Prefer Tauri?** [TauriForge](https://tauriforge.com) is the same boilerplate for Tauri, with a Rust backend.
+
 ## What's in this repository
 
 This is a [pnpm](https://pnpm.io/) monorepo with two packages:

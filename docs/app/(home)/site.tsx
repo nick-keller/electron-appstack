@@ -5,6 +5,9 @@ import { Icon } from './lucide-icon'
 
 export const githubUrl = 'https://github.com/nick-keller/electron-appstack'
 
+// Sister project: the same boilerplate for Tauri
+export const tauriForgeUrl = 'https://tauriforge.com'
+
 export function SiteHeader() {
   return (
     <header className={styles.header}>
@@ -50,6 +53,7 @@ export function SiteFooter() {
           <Link href="/compare">Comparison</Link>
           <Link href="/doc/license">License</Link>
           <a href={githubUrl}>GitHub</a>
+          <a href={tauriForgeUrl}>Tauri version: TauriForge</a>
         </nav>
         <nav aria-label="Boilerplates by stack">
           <strong>Boilerplates by stack</strong>

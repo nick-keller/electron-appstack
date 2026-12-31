@@ -28,7 +28,7 @@ import {
   TechLogo
 } from './landing-shared'
 import { Icon, type IconName } from './lucide-icon'
-import { githubUrl, SiteFooter, SiteHeader } from './site'
+import { githubUrl, SiteFooter, SiteHeader, tauriForgeUrl } from './site'
 
 const title = 'Electron Boilerplate – Production-ready, Fullstack and Free'
 const description =
@@ -283,7 +283,16 @@ const faq: { question: string; answer: string; content?: ReactNode }[] = [
   {
     question: 'Why Electron and not Tauri?',
     answer:
-      'Electron ships the same Chromium on every platform, so your React app looks and behaves the same everywhere, and the backend is Node.js, with the whole npm ecosystem and one language for the whole app. Tauri makes smaller installers, but uses a different webview per platform and a Rust backend.'
+      'Electron ships the same Chromium on every platform, so your React app looks and behaves the same everywhere, and the backend is Node.js, with the whole npm ecosystem and one language for the whole app. Tauri makes smaller installers, but uses a different webview per platform and a Rust backend. If you prefer that, TauriForge is the same boilerplate for Tauri.',
+    content: (
+      <>
+        Electron ships the same Chromium on every platform, so your React app looks and behaves the
+        same everywhere, and the backend is Node.js, with the whole npm ecosystem and one language
+        for the whole app. Tauri makes smaller installers, but uses a different webview per platform
+        and a Rust backend. If you prefer that, <a href={tauriForgeUrl}>TauriForge</a> is the same
+        boilerplate for Tauri.
+      </>
+    )
   },
   {
     question: 'How is it different from electron-vite or Electron Forge templates?',

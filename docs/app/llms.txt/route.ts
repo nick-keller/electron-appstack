@@ -58,6 +58,7 @@ ${stackPages.map((page) => `- [${page.landing.title}](${siteUrl}${page.path}): $
 ## Optional
 
 - [GitHub repository](https://github.com/nick-keller/electron-appstack)
+- [TauriForge](https://tauriforge.com): the same boilerplate for Tauri, with a Rust backend
 `
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
 }
